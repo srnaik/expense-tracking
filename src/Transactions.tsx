@@ -1,16 +1,73 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 // @ts-expect-error CSS imports are handled by the bundler.
 import "./Transactions.css";
+import { useAuth } from "./AuthContext";
 
 interface TransactionsProps {
   onBack: () => void;
 }
 
+
+interface Category {
+    id: string;
+    categoryName: string;
+    type: string;
+    icon: string;
+    color: string;
+}
+
+const CATEGORIES_API_URL = process.env.REACT_APP_CATEGORIES_URL;
+
 const Transactions: React.FC<TransactionsProps> = ({ onBack }) => {
   const [filteredDuration, setFilteredDuration] = React.useState<string>("");
   const [filteredType, setFilteredType] = React.useState<string>("");
   const [filteredCategory, setFilteredCategory] = React.useState<string>("");
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [category, setCategory] = useState<string>('');
+  const [error, setError] = useState<string>('');
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const { user } = useAuth();
+  
+      useEffect(() => {
+          if(user?.token) {
+              fetchCategories();
+          }
+      }, [user?.token]);
+
+       const fetchCategories = async() => {
+
+        setIsLoading(true);
+        setError('');
+
+        try{
+            if (!CATEGORIES_API_URL) {
+                throw new Error('Categories API URL is not configured.');
+            }
+
+            const data = await fetch(CATEGORIES_API_URL, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    Authorization: `Bearer ${user?.token}`,
+                },
+            });
+
+            if (!data.ok) {
+                throw new Error('Failed to fetch categories');
+            }
+
+            const categoriesData: Category[] = await data.json();
+            setCategories(categoriesData);
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            setError('Failed to load categories. Please try again later.');
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
 
   // Handle duration selection
   const handleDurationChange = (value: string) => {
@@ -67,16 +124,24 @@ const Transactions: React.FC<TransactionsProps> = ({ onBack }) => {
         <div className="form-field">
           <label htmlFor="filteredCategory">Category</label>
           <select
-            id="filteredCategory"
-            value={filteredCategory}
-            onChange={(e) => setFilteredCategory(e.target.value)}
-            disabled={!filteredType}
-            required
-          >
-            <option value="">Select Category</option>
-            <option value="Food">Food</option>
-            <option value="Salary">Salary</option>
-          </select>
+                id="filteredCategory"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                required
+                disabled={!filteredType}
+                >
+                <option value="">
+                    {isLoading ? 'Loading categories...' : 'Select a category'}
+                </option>
+
+                {}
+
+                {categories.filter((item) => item.type.toLowerCase() === filteredType.toLowerCase()).map((item) => (
+                    <option key={item.id} value={item.id}>
+                        {item.categoryName}
+                    </option>
+                ))}
+                </select>
         </div>
         <div className="form-field">
     <label>&nbsp;</label>
