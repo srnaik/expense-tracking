@@ -117,3 +117,125 @@
     width: 100%;
   }
 }
+
+
+
+/* Transaction results */
+
+.transactions-results {
+  margin-top: 30px;
+  width: 100%;
+}
+
+.transactions-results h3 {
+  margin-bottom: 18px;
+  font-size: 20px;
+  color: #333;
+}
+
+.transactions-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  min-width: 650px;
+}
+
+.transactions-table th {
+  background-color: #f3f4f6;
+  color: #374151;
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.transactions-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.transactions-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.transactions-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Income and expense labels */
+
+.transaction-type {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.transaction-type.income {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.transaction-type.expense {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* Amount formatting */
+
+.amount-column {
+  text-align: right !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.income-amount {
+  color: #16a34a !important;
+}
+
+.expense-amount {
+  color: #dc2626 !important;
+}
+
+/* Error and empty messages */
+
+.transactions-error {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border-radius: 6px;
+}
+
+.transactions-empty {
+  margin-top: 25px;
+  padding: 25px;
+  text-align: center;
+  background-color: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  color: #6b7280;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .transactions-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .transactions-results h3 {
+    font-size: 18px;
+  }
+}
+
